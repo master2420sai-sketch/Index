@@ -159,14 +159,15 @@ function hardenResponseHeaders(headers) {
   const headersToDelete = [];
   for (const [name, value] of headers) {
     const lowerName = name.toLowerCase();
+    const isFrameAncestorsHeader =
+      ["content-security-policy", "content-security-policy-report-only", "x-webkit-csp"].includes(
+        lowerName,
+      ) && value.toLowerCase().includes("frame-ancestors");
     if (
       lowerName === "x-frame-options" ||
       lowerName === "content-security-policy" ||
       lowerName === "content-security-policy-report-only" ||
-      (["content-security-policy", "content-security-policy-report-only"].includes(
-        lowerName,
-      ) &&
-        value.toLowerCase().includes("frame-ancestors"))
+      isFrameAncestorsHeader
     ) {
       headersToDelete.push(name);
     }
