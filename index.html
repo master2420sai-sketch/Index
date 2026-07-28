@@ -514,14 +514,21 @@ const url = raw.trim();
 if (!url) {
 return null;
 }
-const candidate = (url.startsWith("http://") || url.startsWith("https://")) ? url : "https://" + url;
+const hasHttpScheme = /^https?:\/\//i.test(url);
+const hasHostPort = /^(?:localhost|(?:[a-z0-9-]+\.)+[a-z0-9-]+):\d+(?:[/?#]|$)/i.test(url);
+const isNumericOnlyHost = /^(?:https?:\/\/)?\d+(?::\d+)?(?:[/?#]|$)/i.test(url);
+if (isNumericOnlyHost ||
+    /^[a-z][a-z0-9+.-]*:/i.test(url) && !hasHttpScheme && !hasHostPort) return null;
+const candidate = hasHttpScheme ? url : "https://" + url;
 try {
 const parsed = new URL(candidate);
 const hostname = parsed.hostname.toLowerCase();
 const isIpv4 = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname) &&
 hostname.split('.').every(part => Number(part) <= 255);
 const isIpv6 = /^\[[0-9a-f:]+\]$/i.test(hostname);
-const isDomain = /^(?=.{1,253}$)(?=.*\.)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(hostname);
+const isNumericHost = /^\d+(?:\.\d+)+$/.test(hostname);
+const isDomain = !isNumericHost &&
+/^(?=.{1,253}$)(?=.*\.)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(hostname);
 if (!['http:', 'https:'].includes(parsed.protocol) || !hostname ||
 hostname !== 'localhost' && !isIpv4 && !isIpv6 && !isDomain) return null;
 return parsed.href;
