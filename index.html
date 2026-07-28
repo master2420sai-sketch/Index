@@ -530,10 +530,11 @@ return null;
 }
 }
 
+const PRESET_NAMES = new Map(PRESETS.map(p => [normalizeUrl(p.url), p.name]));
+
 function getFriendlyName(url) {
-const normalized = normalizeUrl(url);
-const match = normalized && PRESETS.find(p => normalizeUrl(p.url) === normalized);
-if (match) return match.name;
+const match = PRESET_NAMES.get(normalizeUrl(url));
+if (match) return match;
 try {
 const u = new URL(url);
 return u.hostname.replace(/^www\./, '');
