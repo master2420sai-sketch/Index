@@ -517,7 +517,13 @@ return null;
 const candidate = (url.startsWith("http://") || url.startsWith("https://")) ? url : "https://" + url;
 try {
 const parsed = new URL(candidate);
-if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname) return null;
+const hostname = parsed.hostname.toLowerCase();
+const isIpv4 = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname) &&
+hostname.split('.').every(part => Number(part) <= 255);
+const isIpv6 = /^\[[0-9a-f:]+\]$/i.test(hostname);
+const isDomain = /^(?=.{1,253}$)(?=.*\.)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(hostname);
+if (!['http:', 'https:'].includes(parsed.protocol) || !hostname ||
+hostname !== 'localhost' && !isIpv4 && !isIpv6 && !isDomain) return null;
 return parsed.href;
 } catch (e) {
 return null;
@@ -525,7 +531,8 @@ return null;
 }
 
 function getFriendlyName(url) {
-const match = PRESETS.find(p => p.url === url);
+const normalized = normalizeUrl(url);
+const match = normalized && PRESETS.find(p => normalizeUrl(p.url) === normalized);
 if (match) return match.name;
 try {
 const u = new URL(url);
@@ -557,9 +564,9 @@ return;
 }
 error.textContent = '';
 error.hidden = true;
-addRecent(full);
 const win = window.open();
 if (!win) { alert("Popup blocked. Turn off the popup blocker for this page."); return; }
+addRecent(full);
 win.document.title = "Google Classroom";
 const link = win.document.createElement("link");
 link.rel = "icon";
