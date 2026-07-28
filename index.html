@@ -1,0 +1,774 @@
+<iframe style="width:100%;height:100%;border:none" srcdoc="
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+html, body {
+margin: 0;
+padding: 0;
+}
+
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+:root {
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+
+* {
+box-sizing: border-box;
+-webkit-font-smoothing: inherit;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure {
+margin: 0;
+}
+
+body, input, textarea, select, button {
+font-size: 12px;
+font-family: sans-serif;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;link rel=&quot;icon&quot; href=&quot;https://www.gstatic.com/classroom/logo_square_rounded.svg&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Bebas+Neue&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+/* CSS Color-Mix automatically calculates the shades to maintain visual depth */
+:root {
+/* Fallback to original defaults if custom variable is removed */
+--bg-base: var(--custom-bg, #ffffff);
+--bg: var(--bg-base);
+--bg-2: color-mix(in srgb, var(--bg-base), black 5%);
+--bg-3: color-mix(in srgb, var(--bg-base), black 8%);
+--border: color-mix(in srgb, var(--bg-base), black 15%);
+--border-2: color-mix(in srgb, var(--bg-base), black 10%);
+
+--text: var(--custom-text, #222222);
+--text-2: var(--custom-text-2, #555577);
+--text-3: var(--custom-text-3, #999999);
+--text-4: var(--custom-text-4, #aaaaaa);
+
+--input-bg: var(--bg);
+--input-focus: color-mix(in srgb, var(--bg-base), black 2%);
+--btn-bg: #e8e4ff;
+--btn-hover: #d4ceff;
+--btn-active: #bfb8f0;
+--btn-text: #4a3ea8;
+--btn-text-h: #2e1fa0;
+--btn-border: #7c6df0;
+--btn-border-h: #5540d0;
+--hov-bg: #eeebff;
+--hov-border: #7c6df0;
+--hov-text: #4a3ea8;
+--num: #aaaacc;
+--num-h: #7c6df0;
+--scr-track: color-mix(in srgb, var(--bg-base), black 4%);
+--scr-thumb: color-mix(in srgb, var(--bg-base), black 15%);
+}
+
+body.dark {
+--bg-base: var(--custom-bg, #0a0a0f);
+--bg: var(--bg-base);
+--bg-2: color-mix(in srgb, var(--bg-base), white 5%);
+--bg-3: color-mix(in srgb, var(--bg-base), white 8%);
+--border: color-mix(in srgb, var(--bg-base), white 12%);
+--border-2: color-mix(in srgb, var(--bg-base), white 10%);
+
+--text: var(--custom-text, #f2f1ff);
+--text-2: var(--custom-text-2, #d9d4ff);
+--text-3: var(--custom-text-3, #b4adff);
+--text-4: var(--custom-text-4, #8e87dc);
+
+--input-bg: color-mix(in srgb, var(--bg-base), white 3%);
+--input-focus: color-mix(in srgb, var(--bg-base), white 6%);
+--btn-bg: #2e2460;
+--btn-hover: #3d31a0;
+--btn-active: #241b7a;
+--btn-text: #ece8ff;
+--btn-text-h: #ffffff;
+--btn-border: #6c5dff;
+--btn-border-h: #897dff;
+--hov-bg: #1a1840;
+--hov-border: #6c5dff;
+--hov-text: #ffffff;
+--num: #a89cff;
+--num-h: #ffffff;
+--scr-track: color-mix(in srgb, var(--bg-base), white 4%);
+--scr-thumb: color-mix(in srgb, var(--bg-base), white 15%);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Fade in animation on load */
+@keyframes startupFade {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Apply smooth color transitions across all themed UI elements */
+body, #disclaimer, #topbar, #presets-panel, #urlInput, #goBtn, .top-btn,
+.mode-btn, #filterInput, .preset-btn, .recent-btn, #palette-popup {
+transition: background-color 0.4s ease, background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+
+html, body {
+height: 100%;
+overflow: hidden;
+background: var(--bg);
+font-family: 'DM Mono', monospace;
+display: flex;
+flex-direction: column;
+animation: startupFade 0.7s ease-out forwards;
+}
+
+body { color: var(--text); }
+button, input, span, div { color: inherit; }
+
+#disclaimer {
+background: var(--bg-2);
+border-bottom: 1px solid var(--border);
+padding: 8px 14px;
+font-size: 10px;
+color: var(--text-2);
+text-align: center;
+flex-shrink: 0;
+letter-spacing: 0.04em;
+}
+
+#topbar {
+display: flex;
+align-items: center;
+padding: 10px 14px;
+gap: 0;
+background: var(--bg-2);
+border-bottom: 1px solid var(--border);
+flex-shrink: 0;
+position: relative;
+}
+
+.bar-label {
+font-size: 14px;
+font-weight: 500;
+letter-spacing: 0.12em;
+color: var(--text-3);
+text-transform: uppercase;
+padding: 0 10px 0 2px;
+white-space: nowrap;
+user-select: none;
+}
+
+#urlInput {
+flex: 1;
+height: 36px;
+padding: 0 14px;
+background: var(--input-bg);
+border: 1px solid var(--border);
+border-right: none;
+color: var(--text);
+font-family: 'DM Mono', monospace;
+font-size: 13px;
+outline: none;
+border-radius: 4px 0 0 4px;
+caret-color: #7c6df0;
+}
+
+#urlInput::placeholder { color: var(--text-4); }
+#urlInput:focus { border-color: #7c6df0; background: var(--input-focus); }
+
+#goBtn {
+height: 36px;
+padding: 0 18px;
+background: var(--btn-bg);
+border: 1px solid var(--btn-border);
+border-radius: 0 4px 4px 0;
+color: var(--btn-text);
+font-family: 'Bebas Neue', sans-serif;
+font-size: 15px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+cursor: pointer;
+white-space: nowrap;
+}
+
+#goBtn:hover { background: var(--btn-hover); color: var(--btn-text-h); border-color: var(--btn-border-h); }
+#goBtn:active { background: var(--btn-active); transform: translateY(1px); }
+
+.top-btn {
+color: var(--text);
+margin-left: 8px;
+height: 36px;
+min-width: 36px;
+background: var(--bg-3);
+border: 1px solid var(--border);
+border-radius: 4px;
+font-size: 16px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+line-height: 1;
+}
+.top-btn:hover { background: var(--btn-bg); border-color: var(--btn-border); }
+
+/* Custom Palette Grid UI */
+#palette-popup {
+position: absolute;
+top: 54px;
+right: 14px;
+background: var(--bg-3);
+border: 1px solid var(--border);
+border-radius: 6px;
+padding: 8px;
+display: grid;
+grid-template-columns: repeat(10, 22px);
+gap: 6px;
+z-index: 100;
+box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+opacity: 0;
+pointer-events: none;
+transform: translateY(-5px);
+transition: opacity 0.2s, transform 0.2s;
+}
+#palette-popup.show {
+opacity: 1;
+pointer-events: auto;
+transform: translateY(0);
+}
+.swatch {
+width: 22px;
+height: 22px;
+border-radius: 50%;
+cursor: pointer;
+border: 1px solid var(--border-2);
+transition: transform 0.1s;
+}
+.swatch:hover {
+transform: scale(1.15);
+border-color: var(--text);
+}
+
+#presets-panel {
+flex: 1;
+overflow-y: auto;
+padding: 14px;
+background: var(--bg);
+}
+
+#presets-panel::-webkit-scrollbar, .presets-row::-webkit-scrollbar { width: 6px; }
+#presets-panel::-webkit-scrollbar-track, .presets-row::-webkit-scrollbar-track { background: var(--scr-track); }
+#presets-panel::-webkit-scrollbar-thumb, .presets-row::-webkit-scrollbar-thumb { background: var(--scr-thumb); border-radius: 3px; }
+
+.section-header {
+display: flex;
+align-items: baseline;
+justify-content: space-between;
+margin-bottom: 8px;
+}
+
+.section-label {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 15px;
+letter-spacing: 0.18em;
+color: var(--text-4);
+text-transform: uppercase;
+}
+
+.section-action {
+font-size: 10px;
+color: var(--text-4);
+background: none;
+border: none;
+cursor: pointer;
+text-decoration: underline;
+font-family: 'DM Mono', monospace;
+letter-spacing: 0.04em;
+}
+.section-action:hover { color: var(--text-2); }
+
+.recent-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+.no-recent { font-size: 12px; color: var(--text-4); font-style: italic; padding: 2px 0; margin-bottom: 16px; }
+
+.filter-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.mode-toggle { display: flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+
+.mode-btn {
+height: 24px;
+padding: 0 8px;
+background: var(--bg-3);
+border: none;
+border-left: 1px solid var(--border);
+color: var(--text-4);
+font-family: 'DM Mono', monospace;
+font-size: 10px;
+letter-spacing: 0.05em;
+cursor: pointer;
+white-space: nowrap;
+}
+.mode-btn:first-child { border-left: none; }
+.mode-btn.active { background: var(--btn-bg); color: var(--btn-text); }
+.mode-btn:hover:not(.active) { background: var(--hov-bg); color: var(--text-2); }
+
+#filterInput {
+flex: 1;
+height: 24px;
+padding: 0 10px;
+background: var(--input-bg);
+border: 1px solid var(--border);
+border-radius: 4px;
+color: var(--text);
+font-family: 'DM Mono', monospace;
+font-size: 11px;
+outline: none;
+caret-color: #7c6df0;
+}
+#filterInput::placeholder { color: var(--text-4); }
+#filterInput:focus { border-color: #7c6df0; }
+
+.presets-row {
+display: flex;
+flex-direction: column;
+gap: 5px;
+overflow-y: auto;
+overflow-x: hidden;
+width: 100%;
+}
+
+.preset-btn, .recent-btn {
+background: var(--bg-3);
+border: 1px solid var(--border-2);
+border-radius: 4px;
+color: var(--text-2);
+font-family: 'DM Mono', monospace;
+font-size: 13px;
+padding: 7px 10px;
+text-align: left;
+cursor: pointer;
+white-space: nowrap;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.preset-btn { width: 100%; flex-shrink: 0; }
+.recent-btn { width: fit-content; max-width: 100%; }
+.preset-btn:hover, .recent-btn:hover { background: var(--hov-bg); border-color: var(--hov-border); color: var(--hov-text); }
+.preset-btn:hover .num { color: var(--num-h); }
+.preset-btn:active, .recent-btn:active { background: var(--btn-hover); }
+
+.num {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 13px;
+letter-spacing: 0.04em;
+color: var(--num);
+flex-shrink: 0;
+min-width: 16px;
+line-height: 1;
+transition: color 0.1s;
+}
+
+.fav { width: 14px; height: 14px; flex-shrink: 0; border-radius: 2px; object-fit: contain; }
+.recent-time { font-size: 10px; color: var(--text-4); margin-left: 6px; flex-shrink: 0; }
+.no-results { font-size: 11px; color: var(--text-4); font-style: italic; padding: 6px 2px; flex-shrink: 0; align-self: center; }
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body class=&quot;dark&quot;&gt;
+&lt;div id=&quot;disclaimer&quot;&gt;
+⚠️ Some links may not work for your specific Chromebook... but AT LEAST one of our 37 QUICK LAUNCH GAME CODES will!
+&lt;/div&gt;
+
+&lt;div id=&quot;topbar&quot;&gt;
+&lt;span class=&quot;bar-label&quot;&gt;URL&lt;/span&gt;
+&lt;input id=&quot;urlInput&quot; type=&quot;text&quot; placeholder=&quot;Enter URL or search...&quot;&gt;
+&lt;button id=&quot;goBtn&quot;&gt;Go →&lt;/button&gt;
+&lt;button id=&quot;darkToggle&quot; class=&quot;top-btn&quot; title=&quot;Toggle dark/light mode&quot;&gt;☀️&lt;/button&gt;
+&lt;button id=&quot;bgBtn&quot; class=&quot;top-btn&quot; title=&quot;Pick background color&quot;&gt;🎨&lt;/button&gt;
+&lt;button id=&quot;textBtn&quot; class=&quot;top-btn&quot; title=&quot;Pick text color&quot;&gt;A&lt;/button&gt;
+
+&lt;div id=&quot;palette-popup&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;presets-panel&quot;&gt;
+&lt;div class=&quot;section-header&quot;&gt;
+&lt;span class=&quot;section-label&quot;&gt;Recently Visited&lt;/span&gt;
+&lt;button class=&quot;section-action&quot; id=&quot;clearRecent&quot;&gt;clear&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id=&quot;recentList&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;section-header&quot; style=&quot;margin-top: 4px;&quot;&gt;
+&lt;span class=&quot;section-label&quot;&gt;Quick Launch&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;filter-bar&quot;&gt;
+&lt;div class=&quot;mode-toggle&quot;&gt;
+&lt;button class=&quot;mode-btn active&quot; data-mode=&quot;name&quot;&gt;Site&lt;/button&gt;
+&lt;button class=&quot;mode-btn&quot; data-mode=&quot;number&quot;&gt;#&lt;/button&gt;
+&lt;/div&gt;
+&lt;input id=&quot;filterInput&quot; type=&quot;text&quot; placeholder=&quot;Search by site...&quot;&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;presets-row&quot; id=&quot;presetsGrid&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const PRESETS =
+{ name: &quot;MinuteBio&quot;, url: &quot;[https://minutebio.org&quot; },
+{ name: &quot;Hooda Math&quot;, url: &quot;https://www.hoodamath.com/&quot; },
+{ name: &quot;Pizza Edition (.win)&quot;, url: &quot;https://pizzaedition.win&quot; },
+{ name: &quot;Pizza Edition (.one)&quot;, url: &quot;https://pizzaedition.one&quot; },
+{ name: &quot;Bloxd.io&quot;, url: &quot;https://bloxd.io&quot; },
+{ name: &quot;Mad Games&quot;, url: &quot;https://mad.com&quot; },
+{ name: &quot;Math Playground&quot;, url: &quot;https://mathplayground.com&quot; },
+{ name: &quot;Duck Life 6 Space&quot;, url: &quot;https://www.hoodamath.com/games/ducklife6space.html&quot; },
+{ name: &quot;Quiz Math 75&quot;, url: &quot;https://quiz-math-75.live/&quot; },
+{ name: &quot;Test 10&quot;, url: &quot;https://test-10.us/&quot; },
+{ name: &quot;Geography Lessons 6&quot;, url: &quot;https://geography-lessons-6.live/&quot; },
+{ name: &quot;Quiz 44&quot;, url: &quot;https://quiz-44.pro/&quot; },
+{ name: &quot;Geography Lessons 8&quot;, url: &quot;https://geography-lessons-8.org/&quot; },
+{ name: &quot;Geography Lessons 9&quot;, url: &quot;https://geography-lessons-9.org/&quot; },
+{ name: &quot;Geometry 88&quot;, url: &quot;https://geometry-88.live/&quot; },
+{ name: &quot;Student Lessons 30&quot;, url: &quot;https://student-lessons-30.live/&quot; },
+{ name: &quot;Geography Basic 5 (.live)&quot;, url: &quot;https://geography-basic-5.live/&quot; },
+{ name: &quot;Class 20 (.pro)&quot;, url: &quot;https://class-20.pro/&quot; },
+{ name: &quot;Geography Lessons 14&quot;, url: &quot;https://geography-lessons-14.us/&quot; },
+{ name: &quot;Geography Test 80&quot;, url: &quot;https://geography-test-80.us/&quot; },
+{ name: &quot;Quiz 45&quot;, url: &quot;https://quiz45.live/&quot; },
+{ name: &quot;Geography Basic 5 (.lol)&quot;, url: &quot;https://geography-basic-5.lol/&quot; },
+{ name: &quot;Geometry Test 30&quot;, url: &quot;https://geometry-test-30.live/&quot; },
+{ name: &quot;Geography Test 1&quot;, url: &quot;https://geography-test-1.org/&quot; },
+{ name: &quot;Test 50&quot;, url: &quot;https://test-50.live/&quot; },
+{ name: &quot;Quiz 90&quot;, url: &quot;https://quiz-90.org/&quot; },
+{ name: &quot;Quiz 14&quot;, url: &quot;https://quiz-14.com/&quot; },
+{ name: &quot;Math Test 30&quot;, url: &quot;https://math-test-30.live/&quot; },
+{ name: &quot;Geography Test 5&quot;, url: &quot;https://geography-test-5.us/&quot; },
+{ name: &quot;Quiz 13&quot;, url: &quot;https://quiz-13.com/&quot; },
+{ name: &quot;Symbaloo Fun Mix&quot;, url: &quot;https://fun.symbaloo.com/home/mix/13ePLZL7ZG&quot; },
+{ name: &quot;Geography Quiz 33&quot;, url: &quot;https://geography-quiz-33.s3.amazonaws.com/index.html&quot; },
+{ name: &quot;Quiz 8&quot;, url: &quot;https://quiz-8.com/&quot; },
+{ name: &quot;Quiz 5&quot;, url: &quot;https://quiz-5.org/&quot; },
+{ name: &quot;Geography Test 25&quot;, url: &quot;https://geography-test-25.us/&quot; },
+{ name: &quot;Geography Test 3&quot;, url: &quot;https://geography-test-3.live/&quot; },
+{ name: &quot;Class 20 (.live)&quot;, url: &quot;https://class-20.live/&quot; }
+];
+
+// ── Theme &amp; Color Setup ────────────────────────────────────────
+
+// Exact mapping of the provided 10x8 palette image
+const PALETTE_COLORS = [
+'#000000', '#444444', '#666666', '#999999', '#b3b3b3', '#cccccc', '#e6e6e6', '#f2f2f2', '#f9f9f9', '#ffffff',
+'#900000', '#ff0000', '#ffa500', '#ffff00', '#00ff00', '#00ffff', '#6495ed', '#0000ff', '#800080', '#ff00ff',
+'#e6b8af', '#f4cccc', '#fce5cd', '#fff2cc', '#d9ead3', '#d0e0e3', '#cfe2f3', '#c9daf8', '#d9d2e9', '#ead1dc',
+'#dd7e6b', '#ea9999', '#f9cb9c', '#ffe599', '#b6d7a8', '#a2c4c9', '#9fc5e8', '#a4c2f4', '#b4a7d6', '#d5a6bd',
+'#cc4125', '#e06666', '#f6b26b', '#ffd966', '#93c47d', '#76a5af', '#6fa8dc', '#8e7cc3', '#c27ba0', '#a64d79',
+'#a61c00', '#cc0000', '#e69138', '#f1c232', '#6aa84f', '#45818e', '#3d85c6', '#674ea7', '#741b47', '#4c1130',
+'#85200c', '#990000', '#b45f06', '#bf9000', '#38761d', '#134f5c', '#0b5394', '#351c75', '#20124d', '#33001a',
+'#5b0f00', '#660000', '#783f04', '#7f6000', '#274e13', '#0c343d', '#073763', '#000033', '#1a0033', '#330033'
+];
+
+const popup = document.getElementById('palette-popup');
+let activeTarget = null; // tracks if user is editing 'bg' or 'text'
+
+PALETTE_COLORS.forEach(hex =&gt; {
+const swatch = document.createElement('div');
+swatch.className = 'swatch';
+swatch.style.background = hex;
+swatch.addEventListener('click', () =&gt; applyCustomColor(hex));
+popup.appendChild(swatch);
+});
+
+document.getElementById('bgBtn').addEventListener('click', (e) =&gt; {
+e.stopPropagation();
+activeTarget = 'bg';
+popup.classList.toggle('show');
+});
+
+document.getElementById('textBtn').addEventListener('click', (e) =&gt; {
+e.stopPropagation();
+activeTarget = 'text';
+popup.classList.toggle('show');
+});
+
+document.addEventListener('click', (e) =&gt; {
+if (!popup.contains(e.target)) popup.classList.remove('show');
+});
+
+function applyCustomColor(hex) {
+if (activeTarget === 'bg') {
+document.body.style.setProperty('--custom-bg', hex);
+} else if (activeTarget === 'text') {
+document.body.style.setProperty('--custom-text', hex);
+
+// Dynamically mix user text color with background to preserve fading effects/depth!
+document.body.style.setProperty('--custom-text-2', `color-mix(in srgb, ${hex}, var(--bg-base) 25%)`);
+document.body.style.setProperty('--custom-text-3', `color-mix(in srgb, ${hex}, var(--bg-base) 50%)`);
+document.body.style.setProperty('--custom-text-4', `color-mix(in srgb, ${hex}, var(--bg-base) 75%)`);
+}
+popup.classList.remove('show');
+}
+
+const darkToggle = document.getElementById(&quot;darkToggle&quot;);
+
+// Always load in Dark Mode &amp; avoid memorizing custom colors (Per prompt instructions)
+document.body.classList.add(&quot;dark&quot;);
+updateToggleIcon();
+
+darkToggle.addEventListener(&quot;click&quot;, () =&gt; {
+document.body.classList.toggle(&quot;dark&quot;);
+updateToggleIcon();
+
+// Go back to the 'best-fitting color' defaults on toggle by clearing inline styles
+document.body.style.removeProperty('--custom-bg');
+document.body.style.removeProperty('--custom-text');
+document.body.style.removeProperty('--custom-text-2');
+document.body.style.removeProperty('--custom-text-3');
+document.body.style.removeProperty('--custom-text-4');
+});
+
+function updateToggleIcon() {
+darkToggle.textContent = document.body.classList.contains(&quot;dark&quot;) ? &quot;☀️&quot; : &quot;🌙&quot;;
+}
+
+// ── Helpers ────────────────────────────────────────────────────
+function normalizeUrl(raw) {
+const url = raw.trim();
+if (!url) {
+const errorHTML = `
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Error&lt;/title&gt;&lt;/head&gt;
+&lt;body style=&quot;background:#13131f;color:#ece8ff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;&quot;&gt;
+&lt;div style=&quot;text-align:center;&quot;&gt;
+&lt;h1 style=&quot;color:#ff6b6b;font-size:2.5rem;margin-bottom:10px;&quot;&gt;⚠️ Site Error&lt;/h1&gt;
+&lt;p style=&quot;font-size:1.1rem;&quot;&gt;You did not enter a valid URL, or the site could not be reached.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+`;
+return 'data:text/html;charset=utf-8,' + encodeURIComponent(errorHTML);
+}
+return (url.startsWith(&quot;http://&quot;) || url.startsWith(&quot;https://&quot;)) ? url : &quot;https://&quot; + url;
+}
+
+function getFriendlyName(url) {
+const match = PRESETS.find(p =&gt; p.url === url);
+if (match) return match.name;
+try {
+const u = new URL(url);
+return u.hostname.replace(/^www\./, '');
+} catch (e) { return url; }
+}
+
+function makeFav(url) {
+const img = document.createElement('img');
+img.className = 'fav';
+try { img.src = `https://www.google.com/s2/favicons?sz=16&amp;domain=${new URL(url).hostname}`; }
+catch (e) { img.style.display = 'none'; }
+img.alt = '';
+img.onerror = () =&gt; { img.style.display = 'none'; };
+return img;
+}
+
+function openCloakedWith(url) {
+const full = normalizeUrl(url);
+if(full.startsWith(&quot;http&quot;)) addRecent(full);
+const win = window.open();
+if (!win) { alert(&quot;Popup blocked. Turn off the popup blocker for this page.&quot;); return; }
+win.document.title = &quot;Google Classroom&quot;;
+const link = win.document.createElement(&quot;link&quot;);
+link.rel = &quot;icon&quot;;
+link.href = &quot;https://www.gstatic.com/classroom/logo_square_rounded.svg&quot;;
+win.document.head.appendChild(link);
+const iframe = win.document.createElement(&quot;iframe&quot;);
+iframe.style.cssText = &quot;width:100%;height:100%;border:none;&quot;;
+iframe.src = full;
+win.document.body.style.margin = &quot;0&quot;;
+win.document.body.appendChild(iframe);
+}
+
+// ── Recently Visited ───────────────────────────────────────────
+const MAX_RECENT = 10;
+
+function getRecent() {
+try { return JSON.parse(localStorage.getItem('recentSites') || '[]'); }
+catch (e) { return []; }
+}
+
+function addRecent(url) {
+let list = getRecent().filter(i =&gt; i.url !== url);
+list.unshift({ url, ts: Date.now() });
+if (list.length &gt; MAX_RECENT) list.length = MAX_RECENT;
+localStorage.setItem('recentSites', JSON.stringify(list));
+renderRecent();
+}
+
+function timeAgo(ts) {
+const m = Math.floor((Date.now() - ts) / 60000);
+if (m &lt; 1) return 'just now';
+if (m &lt; 60) return m + 'm ago';
+const h = Math.floor(m / 60);
+if (h &lt; 24) return h + 'h ago';
+return Math.floor(h / 24) + 'd ago';
+}
+
+function renderRecent() {
+const list = getRecent();
+const container = document.getElementById('recentList');
+container.innerHTML = '';
+
+if (list.length === 0) {
+const p = document.createElement('div');
+p.className = 'no-recent';
+p.textContent = 'No sites visited yet.';
+container.appendChild(p);
+return;
+}
+
+const wrap = document.createElement('div');
+wrap.className = 'recent-list';
+
+list.forEach(item =&gt; {
+const btn = document.createElement('button');
+btn.className = 'recent-btn';
+btn.title = item.url;
+btn.appendChild(makeFav(item.url));
+const label = document.createElement('span');
+label.textContent = getFriendlyName(item.url);
+btn.appendChild(label);
+const time = document.createElement('span');
+time.className = 'recent-time';
+time.textContent = timeAgo(item.ts);
+btn.appendChild(time);
+btn.addEventListener('click', () =&gt; {
+document.getElementById('urlInput').value = item.url;
+openCloakedWith(item.url);
+});
+wrap.appendChild(btn);
+});
+
+container.appendChild(wrap);
+}
+
+document.getElementById('clearRecent').addEventListener('click', () =&gt; {
+localStorage.removeItem('recentSites');
+renderRecent();
+});
+
+// ── Quick Launch Filter ────────────────────────────────────────
+let filterMode = 'name';
+const filterInput = document.getElementById('filterInput');
+const modeBtns = document.querySelectorAll('.mode-btn');
+
+modeBtns.forEach(btn =&gt; {
+btn.addEventListener('click', () =&gt; {
+filterMode = btn.dataset.mode;
+modeBtns.forEach(b =&gt; b.classList.toggle('active', b === btn));
+filterInput.placeholder = filterMode === 'number' ? 'Search by number...' : 'Search by site...';
+filterInput.value = '';
+applyFilter();
+});
+});
+
+filterInput.addEventListener('input', applyFilter);
+
+function applyFilter() {
+const q = filterInput.value.trim().toLowerCase();
+const btns = document.querySelectorAll('#presetsGrid .preset-btn');
+let anyVisible = false;
+
+btns.forEach((btn, i) =&gt; {
+let show = true;
+if (q) {
+show = filterMode === 'number'
+? String(i + 1).includes(q)
+: PRESETS[i].name.toLowerCase().includes(q);
+}
+btn.style.display = show ? '' : 'none';
+if (show) anyVisible = true;
+});
+
+let noRes = document.getElementById('noResults');
+if (!anyVisible &amp;&amp; q) {
+if (!noRes) {
+noRes = document.createElement('span');
+noRes.id = 'noResults';
+noRes.className = 'no-results';
+noRes.textContent = 'no matches';
+document.getElementById('presetsGrid').appendChild(noRes);
+}
+} else if (noRes) {
+noRes.remove();
+}
+}
+
+// ── Quick Launch ───────────────────────────────────────────────
+const grid = document.getElementById('presetsGrid');
+PRESETS.forEach((preset, i) =&gt; {
+const btn = document.createElement('button');
+btn.className = 'preset-btn';
+btn.title = preset.url;
+
+const num = document.createElement('span');
+num.className = 'num';
+num.textContent = i + 1;
+btn.appendChild(num);
+btn.appendChild(makeFav(preset.url));
+
+const label = document.createElement('span');
+label.textContent = preset.name;
+btn.appendChild(label);
+
+btn.addEventListener('click', () =&gt; {
+document.getElementById('urlInput').value = preset.url;
+openCloakedWith(preset.url);
+});
+grid.appendChild(btn);
+});
+
+// ── URL Bar ────────────────────────────────────────────────────
+const input = document.getElementById(&quot;urlInput&quot;);
+document.getElementById(&quot;goBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; openCloakedWith(input.value));
+input.addEventListener(&quot;keyup&quot;, e =&gt; { if (e.key === &quot;Enter&quot;) openCloakedWith(input.value); });
+
+renderRecent();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&lt;script type=&quot;module&quot;&gt;
+let height = 0
+
+function sendEmbedHeight() {
+window.parent.postMessage({
+embedHeight: height
+}, &quot;*&quot;)
+}
+
+const observer = new ResizeObserver((entries) =&gt; {
+if (entries.length !== 1) return
+const entry = entries[0]
+if (entry.target !== document.body) return
+
+height = entry.contentRect.height
+sendEmbedHeight()
+})
+
+observer.observe(document.body)
+
+window.addEventListener(&quot;message&quot;, (event) =&gt; {
+if (event.source !== window.parent) return
+if (event.data !== &quot;getEmbedHeight&quot;) return
+sendEmbedHeight()
+})
+&lt;/script&gt;
+&lt;body&gt;
+&lt;/html&gt;
+"></iframe>
