@@ -79,9 +79,12 @@ export default {
       const response = await fetch(targetUrl, init);
       const responseHeaders = new Headers(response.headers);
       const location = responseHeaders.get("Location");
+      const redirectTarget = location
+        ? new URL(location, targetUrl)
+        : null;
 
-      if (location) {
-        const redirectTarget = new URL(location, targetUrl);
+      rewriteSetCookies(response.headers, responseHeaders);
+      if (redirectTarget) {
         responseHeaders.set(
           "Location",
           `${requestUrl.origin}${redirectTarget.pathname || "/"}${redirectTarget.search}${redirectTarget.hash}`,
@@ -94,7 +97,6 @@ export default {
         }
       }
 
-      rewriteSetCookies(response.headers, responseHeaders);
       hardenResponseHeaders(responseHeaders);
       return new Response(response.body, {
         status: response.status,
@@ -154,14 +156,22 @@ function hardenResponseHeaders(headers) {
   headers.set("Access-Control-Allow-Origin", "*");
   headers.set("Access-Control-Allow-Methods", METHODS);
   headers.set("Access-Control-Allow-Headers", "*");
-  headers.delete("X-Frame-Options");
-  headers.delete("Content-Security-Policy");
-  headers.delete("Content-Security-Policy-Report-Only");
+  const headersToDelete = [];
   for (const [name, value] of headers) {
-    if (value.toLowerCase().includes("frame-ancestors")) {
-      headers.delete(name);
+    const lowerName = name.toLowerCase();
+    if (
+      lowerName === "x-frame-options" ||
+      lowerName === "content-security-policy" ||
+      lowerName === "content-security-policy-report-only" ||
+      (["content-security-policy", "content-security-policy-report-only"].includes(
+        lowerName,
+      ) &&
+        value.toLowerCase().includes("frame-ancestors"))
+    ) {
+      headersToDelete.push(name);
     }
   }
+  for (const name of headersToDelete) headers.delete(name);
 }
 
 function corsResponse(body, status, contentType = "text/html; charset=utf-8") {
