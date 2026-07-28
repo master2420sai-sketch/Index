@@ -1,47 +1,12 @@
-<iframe style="width:100%;height:100%;border:none" srcdoc="
-&lt;html&gt;
-&lt;head&gt;
-&lt;style&gt;
-html, body {
-margin: 0;
-padding: 0;
-}
-
-body {
-display: flex;
-justify-content: center;
-align-items: center;
-}
-
-:root {
--webkit-font-smoothing: antialiased;
--moz-osx-font-smoothing: grayscale;
-}
-
-* {
-box-sizing: border-box;
--webkit-font-smoothing: inherit;
-}
-
-h1, h2, h3, h4, h5, h6, p, figure {
-margin: 0;
-}
-
-body, input, textarea, select, button {
-font-size: 12px;
-font-family: sans-serif;
-}
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-&lt;meta charset=&quot;UTF-8&quot;&gt;
-&lt;link rel=&quot;icon&quot; href=&quot;https://www.gstatic.com/classroom/logo_square_rounded.svg&quot;&gt;
-&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
-&lt;link href=&quot;https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Bebas+Neue&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
-&lt;style&gt;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="https://www.gstatic.com/classroom/logo_square_rounded.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
 /* CSS Color-Mix automatically calculates the shades to maintain visual depth */
 :root {
 /* Fallback to original defaults if custom variable is removed */
@@ -377,91 +342,96 @@ transition: color 0.1s;
 }
 
 .fav { width: 14px; height: 14px; flex-shrink: 0; border-radius: 2px; object-fit: contain; }
+#urlError { color: #ff6b6b; font-size: 10px; margin-left: 8px; white-space: nowrap; }
 .recent-time { font-size: 10px; color: var(--text-4); margin-left: 6px; flex-shrink: 0; }
 .no-results { font-size: 11px; color: var(--text-4); font-style: italic; padding: 6px 2px; flex-shrink: 0; align-self: center; }
-&lt;/style&gt;
-&lt;/head&gt;
+</style>
+</head>
 
-&lt;body class=&quot;dark&quot;&gt;
-&lt;div id=&quot;disclaimer&quot;&gt;
+<body class="dark">
+<div id="disclaimer">
 ⚠️ Some links may not work for your specific Chromebook... but AT LEAST one of our 37 QUICK LAUNCH GAME CODES will!
-&lt;/div&gt;
+</div>
 
-&lt;div id=&quot;topbar&quot;&gt;
-&lt;span class=&quot;bar-label&quot;&gt;URL&lt;/span&gt;
-&lt;input id=&quot;urlInput&quot; type=&quot;text&quot; placeholder=&quot;Enter URL or search...&quot;&gt;
-&lt;button id=&quot;goBtn&quot;&gt;Go →&lt;/button&gt;
-&lt;button id=&quot;darkToggle&quot; class=&quot;top-btn&quot; title=&quot;Toggle dark/light mode&quot;&gt;☀️&lt;/button&gt;
-&lt;button id=&quot;bgBtn&quot; class=&quot;top-btn&quot; title=&quot;Pick background color&quot;&gt;🎨&lt;/button&gt;
-&lt;button id=&quot;textBtn&quot; class=&quot;top-btn&quot; title=&quot;Pick text color&quot;&gt;A&lt;/button&gt;
+<div id="topbar">
+<span class="bar-label">URL</span>
+<input id="urlInput" type="text" placeholder="Enter URL or search...">
+<button id="goBtn">Go →</button>
+<button id="darkToggle" class="top-btn" title="Toggle dark/light mode">☀️</button>
+<button id="bgBtn" class="top-btn" title="Pick background color">🎨</button>
+<button id="textBtn" class="top-btn" title="Pick text color">A</button>
+<span id="urlError" role="alert" hidden></span>
 
-&lt;div id=&quot;palette-popup&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
+<div id="palette-popup"></div>
+</div>
 
-&lt;div id=&quot;presets-panel&quot;&gt;
-&lt;div class=&quot;section-header&quot;&gt;
-&lt;span class=&quot;section-label&quot;&gt;Recently Visited&lt;/span&gt;
-&lt;button class=&quot;section-action&quot; id=&quot;clearRecent&quot;&gt;clear&lt;/button&gt;
-&lt;/div&gt;
-&lt;div id=&quot;recentList&quot;&gt;&lt;/div&gt;
+<div id="presets-panel">
+<div class="section-header">
+<span class="section-label">Recently Visited</span>
+<button class="section-action" id="clearRecent">clear</button>
+</div>
+<div id="recentList"></div>
 
-&lt;div class=&quot;section-header&quot; style=&quot;margin-top: 4px;&quot;&gt;
-&lt;span class=&quot;section-label&quot;&gt;Quick Launch&lt;/span&gt;
-&lt;/div&gt;
+<div class="section-header" style="margin-top: 4px;">
+<span class="section-label">Quick Launch</span>
+</div>
 
-&lt;div class=&quot;filter-bar&quot;&gt;
-&lt;div class=&quot;mode-toggle&quot;&gt;
-&lt;button class=&quot;mode-btn active&quot; data-mode=&quot;name&quot;&gt;Site&lt;/button&gt;
-&lt;button class=&quot;mode-btn&quot; data-mode=&quot;number&quot;&gt;#&lt;/button&gt;
-&lt;/div&gt;
-&lt;input id=&quot;filterInput&quot; type=&quot;text&quot; placeholder=&quot;Search by site...&quot;&gt;
-&lt;/div&gt;
+<div class="filter-bar">
+<div class="mode-toggle">
+<button class="mode-btn active" data-mode="name">Site</button>
+<button class="mode-btn" data-mode="number">#</button>
+</div>
+<input id="filterInput" type="text" placeholder="Search by site...">
+</div>
 
-&lt;div class=&quot;presets-row&quot; id=&quot;presetsGrid&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
+<div class="presets-row" id="presetsGrid"></div>
+</div>
 
-&lt;script&gt;
-const PRESETS =
-{ name: &quot;MinuteBio&quot;, url: &quot;[https://minutebio.org&quot; },
-{ name: &quot;Hooda Math&quot;, url: &quot;https://www.hoodamath.com/&quot; },
-{ name: &quot;Pizza Edition (.win)&quot;, url: &quot;https://pizzaedition.win&quot; },
-{ name: &quot;Pizza Edition (.one)&quot;, url: &quot;https://pizzaedition.one&quot; },
-{ name: &quot;Bloxd.io&quot;, url: &quot;https://bloxd.io&quot; },
-{ name: &quot;Mad Games&quot;, url: &quot;https://mad.com&quot; },
-{ name: &quot;Math Playground&quot;, url: &quot;https://mathplayground.com&quot; },
-{ name: &quot;Duck Life 6 Space&quot;, url: &quot;https://www.hoodamath.com/games/ducklife6space.html&quot; },
-{ name: &quot;Quiz Math 75&quot;, url: &quot;https://quiz-math-75.live/&quot; },
-{ name: &quot;Test 10&quot;, url: &quot;https://test-10.us/&quot; },
-{ name: &quot;Geography Lessons 6&quot;, url: &quot;https://geography-lessons-6.live/&quot; },
-{ name: &quot;Quiz 44&quot;, url: &quot;https://quiz-44.pro/&quot; },
-{ name: &quot;Geography Lessons 8&quot;, url: &quot;https://geography-lessons-8.org/&quot; },
-{ name: &quot;Geography Lessons 9&quot;, url: &quot;https://geography-lessons-9.org/&quot; },
-{ name: &quot;Geometry 88&quot;, url: &quot;https://geometry-88.live/&quot; },
-{ name: &quot;Student Lessons 30&quot;, url: &quot;https://student-lessons-30.live/&quot; },
-{ name: &quot;Geography Basic 5 (.live)&quot;, url: &quot;https://geography-basic-5.live/&quot; },
-{ name: &quot;Class 20 (.pro)&quot;, url: &quot;https://class-20.pro/&quot; },
-{ name: &quot;Geography Lessons 14&quot;, url: &quot;https://geography-lessons-14.us/&quot; },
-{ name: &quot;Geography Test 80&quot;, url: &quot;https://geography-test-80.us/&quot; },
-{ name: &quot;Quiz 45&quot;, url: &quot;https://quiz45.live/&quot; },
-{ name: &quot;Geography Basic 5 (.lol)&quot;, url: &quot;https://geography-basic-5.lol/&quot; },
-{ name: &quot;Geometry Test 30&quot;, url: &quot;https://geometry-test-30.live/&quot; },
-{ name: &quot;Geography Test 1&quot;, url: &quot;https://geography-test-1.org/&quot; },
-{ name: &quot;Test 50&quot;, url: &quot;https://test-50.live/&quot; },
-{ name: &quot;Quiz 90&quot;, url: &quot;https://quiz-90.org/&quot; },
-{ name: &quot;Quiz 14&quot;, url: &quot;https://quiz-14.com/&quot; },
-{ name: &quot;Math Test 30&quot;, url: &quot;https://math-test-30.live/&quot; },
-{ name: &quot;Geography Test 5&quot;, url: &quot;https://geography-test-5.us/&quot; },
-{ name: &quot;Quiz 13&quot;, url: &quot;https://quiz-13.com/&quot; },
-{ name: &quot;Symbaloo Fun Mix&quot;, url: &quot;https://fun.symbaloo.com/home/mix/13ePLZL7ZG&quot; },
-{ name: &quot;Geography Quiz 33&quot;, url: &quot;https://geography-quiz-33.s3.amazonaws.com/index.html&quot; },
-{ name: &quot;Quiz 8&quot;, url: &quot;https://quiz-8.com/&quot; },
-{ name: &quot;Quiz 5&quot;, url: &quot;https://quiz-5.org/&quot; },
-{ name: &quot;Geography Test 25&quot;, url: &quot;https://geography-test-25.us/&quot; },
-{ name: &quot;Geography Test 3&quot;, url: &quot;https://geography-test-3.live/&quot; },
-{ name: &quot;Class 20 (.live)&quot;, url: &quot;https://class-20.live/&quot; }
+<script>
+// Set this to the deployed worker URL (for example, https://proxy.example.workers.dev).
+const PROXY_BASE = "";
+
+const PRESETS = [
+{ name: "MinuteBio", url: "https://minutebio.org" },
+{ name: "Hooda Math", url: "https://www.hoodamath.com/" },
+{ name: "Pizza Edition (.win)", url: "https://pizzaedition.win" },
+{ name: "Pizza Edition (.one)", url: "https://pizzaedition.one" },
+{ name: "Bloxd.io", url: "https://bloxd.io" },
+{ name: "Mad Games", url: "https://mad.com" },
+{ name: "Math Playground", url: "https://mathplayground.com" },
+{ name: "Duck Life 6 Space", url: "https://www.hoodamath.com/games/ducklife6space.html" },
+{ name: "Quiz Math 75", url: "https://quiz-math-75.live/" },
+{ name: "Test 10", url: "https://test-10.us/" },
+{ name: "Geography Lessons 6", url: "https://geography-lessons-6.live/" },
+{ name: "Quiz 44", url: "https://quiz-44.pro/" },
+{ name: "Geography Lessons 8", url: "https://geography-lessons-8.org/" },
+{ name: "Geography Lessons 9", url: "https://geography-lessons-9.org/" },
+{ name: "Geometry 88", url: "https://geometry-88.live/" },
+{ name: "Student Lessons 30", url: "https://student-lessons-30.live/" },
+{ name: "Geography Basic 5 (.live)", url: "https://geography-basic-5.live/" },
+{ name: "Class 20 (.pro)", url: "https://class-20.pro/" },
+{ name: "Geography Lessons 14", url: "https://geography-lessons-14.us/" },
+{ name: "Geography Test 80", url: "https://geography-test-80.us/" },
+{ name: "Quiz 45", url: "https://quiz45.live/" },
+{ name: "Geography Basic 5 (.lol)", url: "https://geography-basic-5.lol/" },
+{ name: "Geometry Test 30", url: "https://geometry-test-30.live/" },
+{ name: "Geography Test 1", url: "https://geography-test-1.org/" },
+{ name: "Test 50", url: "https://test-50.live/" },
+{ name: "Quiz 90", url: "https://quiz-90.org/" },
+{ name: "Quiz 14", url: "https://quiz-14.com/" },
+{ name: "Math Test 30", url: "https://math-test-30.live/" },
+{ name: "Geography Test 5", url: "https://geography-test-5.us/" },
+{ name: "Quiz 13", url: "https://quiz-13.com/" },
+{ name: "Symbaloo Fun Mix", url: "https://fun.symbaloo.com/home/mix/13ePLZL7ZG" },
+{ name: "Geography Quiz 33", url: "https://geography-quiz-33.s3.amazonaws.com/index.html" },
+{ name: "Quiz 8", url: "https://quiz-8.com/" },
+{ name: "Quiz 5", url: "https://quiz-5.org/" },
+{ name: "Geography Test 25", url: "https://geography-test-25.us/" },
+{ name: "Geography Test 3", url: "https://geography-test-3.live/" },
+{ name: "Class 20 (.live)", url: "https://class-20.live/" }
 ];
 
-// ── Theme &amp; Color Setup ────────────────────────────────────────
+// ── Theme & Color Setup ────────────────────────────────────────
 
 // Exact mapping of the provided 10x8 palette image
 const PALETTE_COLORS = [
@@ -478,27 +448,27 @@ const PALETTE_COLORS = [
 const popup = document.getElementById('palette-popup');
 let activeTarget = null; // tracks if user is editing 'bg' or 'text'
 
-PALETTE_COLORS.forEach(hex =&gt; {
+PALETTE_COLORS.forEach(hex => {
 const swatch = document.createElement('div');
 swatch.className = 'swatch';
 swatch.style.background = hex;
-swatch.addEventListener('click', () =&gt; applyCustomColor(hex));
+swatch.addEventListener('click', () => applyCustomColor(hex));
 popup.appendChild(swatch);
 });
 
-document.getElementById('bgBtn').addEventListener('click', (e) =&gt; {
+document.getElementById('bgBtn').addEventListener('click', (e) => {
 e.stopPropagation();
 activeTarget = 'bg';
-popup.classList.toggle('show');
+popup.classList.add('show');
 });
 
-document.getElementById('textBtn').addEventListener('click', (e) =&gt; {
+document.getElementById('textBtn').addEventListener('click', (e) => {
 e.stopPropagation();
 activeTarget = 'text';
-popup.classList.toggle('show');
+popup.classList.add('show');
 });
 
-document.addEventListener('click', (e) =&gt; {
+document.addEventListener('click', (e) => {
 if (!popup.contains(e.target)) popup.classList.remove('show');
 });
 
@@ -516,14 +486,14 @@ document.body.style.setProperty('--custom-text-4', `color-mix(in srgb, ${hex}, v
 popup.classList.remove('show');
 }
 
-const darkToggle = document.getElementById(&quot;darkToggle&quot;);
+const darkToggle = document.getElementById("darkToggle");
 
-// Always load in Dark Mode &amp; avoid memorizing custom colors (Per prompt instructions)
-document.body.classList.add(&quot;dark&quot;);
+// Always load in Dark Mode & avoid memorizing custom colors (Per prompt instructions)
+document.body.classList.add("dark");
 updateToggleIcon();
 
-darkToggle.addEventListener(&quot;click&quot;, () =&gt; {
-document.body.classList.toggle(&quot;dark&quot;);
+darkToggle.addEventListener("click", () => {
+document.body.classList.toggle("dark");
 updateToggleIcon();
 
 // Go back to the 'best-fitting color' defaults on toggle by clearing inline styles
@@ -535,33 +505,40 @@ document.body.style.removeProperty('--custom-text-4');
 });
 
 function updateToggleIcon() {
-darkToggle.textContent = document.body.classList.contains(&quot;dark&quot;) ? &quot;☀️&quot; : &quot;🌙&quot;;
+darkToggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
 }
 
 // ── Helpers ────────────────────────────────────────────────────
 function normalizeUrl(raw) {
 const url = raw.trim();
-if (!url) {
-const errorHTML = `
-&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;&lt;title&gt;Error&lt;/title&gt;&lt;/head&gt;
-&lt;body style=&quot;background:#13131f;color:#ece8ff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;&quot;&gt;
-&lt;div style=&quot;text-align:center;&quot;&gt;
-&lt;h1 style=&quot;color:#ff6b6b;font-size:2.5rem;margin-bottom:10px;&quot;&gt;⚠️ Site Error&lt;/h1&gt;
-&lt;p style=&quot;font-size:1.1rem;&quot;&gt;You did not enter a valid URL, or the site could not be reached.&lt;/p&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-`;
-return 'data:text/html;charset=utf-8,' + encodeURIComponent(errorHTML);
+if (!url) return null;
+const scheme = url.match(/^([a-z][a-z0-9+.-]*):(?!\d)/i);
+if (scheme && !/^https?$/i.test(scheme[1])) return null;
+const candidate = /^https?:\/\//i.test(url) ? url : "https://" + url;
+let parsed;
+try {
+parsed = new URL(candidate);
+} catch (e) {
+return null;
 }
-return (url.startsWith(&quot;http://&quot;) || url.startsWith(&quot;https://&quot;)) ? url : &quot;https://&quot; + url;
+if (!['http:', 'https:'].includes(parsed.protocol)) return null;
+const rawHost = candidate.slice(candidate.indexOf('//') + 2).split(/[/?#]/)[0].split('@').pop().replace(/:\d+$/, '');
+if (/^\d+$/.test(rawHost)) return null;
+const hostname = parsed.hostname.toLowerCase();
+const isIpv4 = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname) &&
+hostname.split('.').every(part => Number(part) <= 255);
+const isIpv6 = /^\[[0-9a-f:]+\]$/i.test(hostname);
+const isDomain = /^(?=.{1,253}$)(?=.*\.)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(hostname);
+if (!hostname ||
+hostname !== 'localhost' && !isIpv4 && !isIpv6 && !isDomain) return null;
+return parsed.href;
 }
 
+const PRESET_NAMES = new Map(PRESETS.map(p => [normalizeUrl(p.url), p.name]));
+
 function getFriendlyName(url) {
-const match = PRESETS.find(p =&gt; p.url === url);
-if (match) return match.name;
+const match = PRESET_NAMES.get(normalizeUrl(url));
+if (match) return match;
 try {
 const u = new URL(url);
 return u.hostname.replace(/^www\./, '');
@@ -571,28 +548,39 @@ return u.hostname.replace(/^www\./, '');
 function makeFav(url) {
 const img = document.createElement('img');
 img.className = 'fav';
-try { img.src = `https://www.google.com/s2/favicons?sz=16&amp;domain=${new URL(url).hostname}`; }
+img.width = 14;
+img.height = 14;
+img.loading = 'lazy';
+img.decoding = 'async';
+try { img.src = `https://www.google.com/s2/favicons?sz=16&domain=${new URL(url).hostname}`; }
 catch (e) { img.style.display = 'none'; }
 img.alt = '';
-img.onerror = () =&gt; { img.style.display = 'none'; };
+img.onerror = () => { img.style.display = 'none'; };
 return img;
 }
 
 function openCloakedWith(url) {
 const full = normalizeUrl(url);
-if(full.startsWith(&quot;http&quot;)) addRecent(full);
+const error = document.getElementById('urlError');
+if (!full) {
+error.textContent = 'Enter a valid URL.';
+error.hidden = false;
+return;
+}
+error.textContent = '';
+error.hidden = true;
 const win = window.open();
-if (!win) { alert(&quot;Popup blocked. Turn off the popup blocker for this page.&quot;); return; }
-win.document.title = &quot;Google Classroom&quot;;
-const link = win.document.createElement(&quot;link&quot;);
-link.rel = &quot;icon&quot;;
-link.href = &quot;https://www.gstatic.com/classroom/logo_square_rounded.svg&quot;;
+if (!win) { alert("Popup blocked. Turn off the popup blocker for this page."); return; }
+addRecent(full);
+win.document.title = "Google Classroom";
+const link = win.document.createElement("link");
+link.rel = "icon";
+link.href = "https://www.gstatic.com/classroom/logo_square_rounded.svg";
 win.document.head.appendChild(link);
-const iframe = win.document.createElement(&quot;iframe&quot;);
-iframe.style.cssText = &quot;width:100%;height:100%;border:none;&quot;;
-iframe.src = full;
-win.document.body.style.margin = &quot;0&quot;;
-win.document.body.appendChild(iframe);
+// The target page controls the title and favicon after navigation.
+win.location.href = PROXY_BASE
+? `${PROXY_BASE.replace(/\/+$/, '')}/?__target=${encodeURIComponent(full)}`
+: full;
 }
 
 // ── Recently Visited ───────────────────────────────────────────
@@ -604,19 +592,19 @@ catch (e) { return []; }
 }
 
 function addRecent(url) {
-let list = getRecent().filter(i =&gt; i.url !== url);
+let list = getRecent().filter(i => i.url !== url);
 list.unshift({ url, ts: Date.now() });
-if (list.length &gt; MAX_RECENT) list.length = MAX_RECENT;
+if (list.length > MAX_RECENT) list.length = MAX_RECENT;
 localStorage.setItem('recentSites', JSON.stringify(list));
 renderRecent();
 }
 
 function timeAgo(ts) {
 const m = Math.floor((Date.now() - ts) / 60000);
-if (m &lt; 1) return 'just now';
-if (m &lt; 60) return m + 'm ago';
+if (m < 1) return 'just now';
+if (m < 60) return m + 'm ago';
 const h = Math.floor(m / 60);
-if (h &lt; 24) return h + 'h ago';
+if (h < 24) return h + 'h ago';
 return Math.floor(h / 24) + 'd ago';
 }
 
@@ -635,8 +623,9 @@ return;
 
 const wrap = document.createElement('div');
 wrap.className = 'recent-list';
+const fragment = document.createDocumentFragment();
 
-list.forEach(item =&gt; {
+list.forEach(item => {
 const btn = document.createElement('button');
 btn.className = 'recent-btn';
 btn.title = item.url;
@@ -648,17 +637,18 @@ const time = document.createElement('span');
 time.className = 'recent-time';
 time.textContent = timeAgo(item.ts);
 btn.appendChild(time);
-btn.addEventListener('click', () =&gt; {
+btn.addEventListener('click', () => {
 document.getElementById('urlInput').value = item.url;
 openCloakedWith(item.url);
 });
-wrap.appendChild(btn);
+fragment.appendChild(btn);
 });
 
+wrap.appendChild(fragment);
 container.appendChild(wrap);
 }
 
-document.getElementById('clearRecent').addEventListener('click', () =&gt; {
+document.getElementById('clearRecent').addEventListener('click', () => {
 localStorage.removeItem('recentSites');
 renderRecent();
 });
@@ -668,10 +658,10 @@ let filterMode = 'name';
 const filterInput = document.getElementById('filterInput');
 const modeBtns = document.querySelectorAll('.mode-btn');
 
-modeBtns.forEach(btn =&gt; {
-btn.addEventListener('click', () =&gt; {
+modeBtns.forEach(btn => {
+btn.addEventListener('click', () => {
 filterMode = btn.dataset.mode;
-modeBtns.forEach(b =&gt; b.classList.toggle('active', b === btn));
+modeBtns.forEach(b => b.classList.toggle('active', b === btn));
 filterInput.placeholder = filterMode === 'number' ? 'Search by number...' : 'Search by site...';
 filterInput.value = '';
 applyFilter();
@@ -682,10 +672,9 @@ filterInput.addEventListener('input', applyFilter);
 
 function applyFilter() {
 const q = filterInput.value.trim().toLowerCase();
-const btns = document.querySelectorAll('#presetsGrid .preset-btn');
 let anyVisible = false;
 
-btns.forEach((btn, i) =&gt; {
+presetButtons.forEach(({ button: btn, index: i }) => {
 let show = true;
 if (q) {
 show = filterMode === 'number'
@@ -697,7 +686,7 @@ if (show) anyVisible = true;
 });
 
 let noRes = document.getElementById('noResults');
-if (!anyVisible &amp;&amp; q) {
+if (!anyVisible && q) {
 if (!noRes) {
 noRes = document.createElement('span');
 noRes.id = 'noResults';
@@ -712,7 +701,9 @@ noRes.remove();
 
 // ── Quick Launch ───────────────────────────────────────────────
 const grid = document.getElementById('presetsGrid');
-PRESETS.forEach((preset, i) =&gt; {
+const presetButtons = [];
+const presetFragment = document.createDocumentFragment();
+PRESETS.forEach((preset, i) => {
 const btn = document.createElement('button');
 btn.className = 'preset-btn';
 btn.title = preset.url;
@@ -727,48 +718,21 @@ const label = document.createElement('span');
 label.textContent = preset.name;
 btn.appendChild(label);
 
-btn.addEventListener('click', () =&gt; {
+btn.addEventListener('click', () => {
 document.getElementById('urlInput').value = preset.url;
 openCloakedWith(preset.url);
 });
-grid.appendChild(btn);
+presetButtons.push({ button: btn, index: i });
+presetFragment.appendChild(btn);
 });
+grid.appendChild(presetFragment);
 
 // ── URL Bar ────────────────────────────────────────────────────
-const input = document.getElementById(&quot;urlInput&quot;);
-document.getElementById(&quot;goBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; openCloakedWith(input.value));
-input.addEventListener(&quot;keyup&quot;, e =&gt; { if (e.key === &quot;Enter&quot;) openCloakedWith(input.value); });
+const input = document.getElementById("urlInput");
+document.getElementById("goBtn").addEventListener("click", () => openCloakedWith(input.value));
+input.addEventListener("keyup", e => { if (e.key === "Enter") openCloakedWith(input.value); });
 
 renderRecent();
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-&lt;script type=&quot;module&quot;&gt;
-let height = 0
-
-function sendEmbedHeight() {
-window.parent.postMessage({
-embedHeight: height
-}, &quot;*&quot;)
-}
-
-const observer = new ResizeObserver((entries) =&gt; {
-if (entries.length !== 1) return
-const entry = entries[0]
-if (entry.target !== document.body) return
-
-height = entry.contentRect.height
-sendEmbedHeight()
-})
-
-observer.observe(document.body)
-
-window.addEventListener(&quot;message&quot;, (event) =&gt; {
-if (event.source !== window.parent) return
-if (event.data !== &quot;getEmbedHeight&quot;) return
-sendEmbedHeight()
-})
-&lt;/script&gt;
-&lt;body&gt;
-&lt;/html&gt;
-"></iframe>
+</script>
+</body>
+</html>
